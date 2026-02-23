@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal - Kelas 6 IPAS</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .btn-custom {
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-primary-custom {
+            background: linear-gradient(45deg, #43cea2, #185a9d);
+            border: none;
+            color: white;
+        }
+        .btn-primary-custom:hover {
+            background: linear-gradient(45deg, #185a9d, #43cea2);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(67,206,162,0.4);
+        }
+        .btn-success-custom {
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            border: none;
+            color: white;
+        }
+        .btn-success-custom:hover {
+            background: linear-gradient(45deg, #38ef7d, #11998e);
+            transform: scale(1.05);
+        }
+        .question-number {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 50px;
+            padding: 8px 25px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .option-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .option-card:hover {
+            border-color: #43cea2;
+            background: #f0f9f5;
+            transform: translateX(10px);
+        }
+        .option-card.selected {
+            border-color: #43cea2;
+            background: linear-gradient(135deg, #43cea220, #185a9d20);
+            box-shadow: 0 5px 15px rgba(67,206,162,0.2);
+        }
+        .option-card input[type="radio"] {
+            display: none;
+        }
+        .nav-btn {
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 500;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #43cea210, #185a9d10);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #43cea2, #185a9d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: white;
+            font-size: 2.5em;
+            font-weight: 700;
+            box-shadow: 0 20px 40px rgba(67,206,162,0.3);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .welcome-icon {
+            font-size: 4rem;
+            background: linear-gradient(45deg, #43cea2, #185a9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .badge-soal {
+            background: linear-gradient(45deg, #ff6b6b, #ee5253);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <!-- Halaman 1: Input Nama -->
+                <div id="page1" class="card p-5 fade-in">
+                    <div class="text-center">
+                        <div class="welcome-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h2 class="fw-bold mb-4" style="background: linear-gradient(45deg, #43cea2, #185a9d); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            Latihan Soal US IPAS
+                        </h2>
+                        <p class="text-muted mb-4">Kelas 6 SD 07 Negeri Katon</p>
+                        
+                        <!-- Informasi Soal Alternatif -->
+                        <div class="alert alert-info text-start mb-4">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>10 Soal Latihan:</strong>
+                            <ol class="mt-2 mb-0">
+                                <li>Rantai Makanan</li>
+                                <li>Kelestarian Lingkungan</li>
+                                <li>Sendi dan Fungsinya</li>
+                                <li>Konduktor Listrik</li>
+                                <li>Daur Air</li>
+                                <li>Musyawarah</li>
+                                <li>Kegiatan Produksi</li>
+                                <li>Kenampakan Buatan</li>
+                                <li>Perubahan Kimia</li>
+                                <li>Pahlawan Nasional</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <i class="fas fa-user-circle fa-3x text-success mb-3"></i>
+                            <h5>Masukkan Nama Lengkap Anda</h5>
+                        </div>
+                        <div class="mb-4">
+                            <input type="text" id="namaSiswa" class="form-control form-control-lg rounded-pill" placeholder="Contoh: Annisa May Aurellia" required>
+                            <div class="invalid-feedback">Nama harus diisi!</div>
+                        </div>
+                        <button onclick="lanjutKeQuiz()" class="btn btn-primary-custom btn-custom px-5">
+                            <i class="fas fa-arrow-right me-2"></i>Mulai Latihan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Halaman 2: Quiz (awalnya disembunyikan) -->
+                <div id="page2" class="card p-4 fade-in" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold"><i class="fas fa-pencil-alt me-2 text-success"></i>Latihan Soal</h4>
+                        <span class="badge bg-success rounded-pill p-3" id="questionCounter">Soal 1/10</span>
+                    </div>
+                    
+                    <!-- Nama peserta di navbar -->
+                    <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+                        <i class="fas fa-user-graduate me-2"></i>
+                        <span id="displayNama"></span>
+                        <span class="badge-soal ms-auto">Kelas 6 IPAS</span>
+                    </div>
+
+                    <!-- Container Soal -->
+                    <div id="soalContainer" class="mb-4">
+                        <!-- Soal akan diisi oleh JavaScript -->
+                    </div>
+
+                    <!-- Navigasi -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <button onclick="prevSoal()" id="prevBtn" class="btn btn-outline-success nav-btn" disabled>
+                            <i class="fas fa-arrow-left me-2"></i>Sebelumnya
+                        </button>
+                        <button onclick="nextSoal()" id="nextBtn" class="btn btn-primary-custom nav-btn">
+                            Selanjutnya<i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Halaman 3: Hasil (awalnya disembunyikan) -->
+                <div id="page3" class="card p-5 fade-in" style="display: none;">
+                    <div class="text-center">
+                        <div class="mb-4">
+                            <i class="fas fa-star fa-4x" style="color: #ffd700;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-3">Hasil Latihan</h2>
+                        <div class="result-card">
+                            <h4 class="mb-4">Atas Nama: <span id="hasilNama" class="fw-bold" style="color: #43cea2;"></span></h4>
+                            <div class="score-circle" id="scoreCircle">
+                                0
+                            </div>
+                            <p class="h5 mt-3 mb-4">Nilai Akhir</p>
+                            
+                            <!-- Detail Jawaban -->
+                            <div class="text-start mt-4" id="detailJawaban">
+                                <!-- Akan diisi JavaScript -->
+                            </div>
+                            
+                            <div id="feedbackMessage" class="alert mt-3" role="alert">
+                                <!-- Feedback akan diisi JavaScript -->
+                            </div>
+                        </div>
+                        <button onclick="resetUjian()" class="btn btn-success-custom btn-custom mt-4">
+                            <i class="fas fa-redo-alt me-2"></i>Ulangi Latihan
+                        </button>
+                        <button onclick="lihatPembahasan()" class="btn btn-outline-primary btn-custom mt-4 ms-2">
+                            <i class="fas fa-book-open me-2"></i>Lihat Pembahasan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pembahasan -->
+    <div class="modal fade" id="modalPembahasan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-book-open me-2"></i>Pembahasan Soal</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="pembahasanContent">
+                    <!-- Akan diisi JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Data Soal BARU (10 soal pilihan ganda)
+        const soalData = [
+            {
+                soal: "1. Perhatikan rantai makanan berikut! Jika para petani membasmi populasi belalang karena dianggap hama, dampak yang akan terjadi pada ekosistem tersebut adalah...",
+                pilihan: [
+                    "A. Elang akan berpindah memakan padi.",
+                    "B. Populasi ular akan bertambah karena elang berkurang.",
+                    "C. Populasi katak akan meningkat pesat karena tidak ada saingan.",
+                    "D. Hasil panen padi meningkat, namun populasi katak menurun."
+                ],
+                gambar: "https://imgix2.ruangguru.com/assets/miscellaneous/png_glut3y_8534.png", // Tambahkan properti ini
+                kunci: "d",
+                pembahasan: "Padi tidak lagi dimakan belalang sehingga hasil panen meningkat. Namun katak kehilangan sumber makanan (belalang) sehingga populasinya menurun."
+            },
+            {
+                soal: `2. Berikut ini adalah daftar tindakan manusia:<br>
+                        1) Menggunakan detergen ramah lingkungan.<br>
+                        2) Membuang sampah sisa makanan ke sungai.<br>
+                        3) Melakukan reboisasi di lahan gundul.<br>
+                        4) Membakar hutan untuk membuka lahan pertanian.<br>
+                        5) Mematikan lampu saat tidak digunakan.<br><br>
+                        Tindakan yang termasuk upaya pelestarian lingkungan adalah nomor...`,
+                pilihan: [
+                    "A. 2, 4, dan 5",
+                    "B. 1, 3, dan 5",
+                    "C. 1, 2, dan 3",
+                    "D. 3, 4, dan 5"
+                ],
+                kunci: "b",
+                pembahasan: "Menggunakan detergen ramah lingkungan, reboisasi, dan menghemat listrik merupakan upaya menjaga kelestarian lingkungan."
+            },
+            {
+                soal: "3. Hubungan yang benar antara bagian tubuh dan jenis sendi yang menghubungkannya adalah...",
+                pilihan: [
+                    "A. Tulang leher pertama dengan tulang tengkorak dihubungkan oleh sendi pelana.",
+                    "B. Hubungan antar tulang pada siku dihubungkan oleh sendi putar.",
+                    "C. Pertemuan tulang lengan atas dan gelang bahu dihubungkan oleh sendi peluru.",
+                    "D. Pangkal ibu jari dengan telapak tangan dihubungkan oleh sendi engsel."
+                ],
+                kunci: "c",
+                pembahasan: "Sendi peluru memungkinkan gerakan ke segala arah, seperti pada bahu (lengan atas dan gelang bahu)."
+            },
+            {
+                soal: "4. Seorang teknisi listrik selalu menggunakan sarung tangan berbahan karet saat bekerja. Alasan penggunaan bahan karet tersebut adalah karena karet bersifat...",
+                pilihan: [
+                    "A. Isolator yang dapat menghambat aliran listrik ke tubuh.",
+                    "B. Kuat dan tidak mudah terbakar api.",
+                    "C. Konduktor yang baik agar aliran listrik lancar.",
+                    "D. Mudah menghantarkan panas dari kabel."
+                ],
+                kunci: "a",
+                pembahasan: "Karet adalah isolator yang tidak menghantarkan listrik sehingga melindungi dari sengatan listrik."
+            },
+            {
+                soal: "5. Perhatikan proses daur air berikut! Uap air di atmosfer mengalami pendinginan sehingga berubah menjadi titik-titik air yang membentuk awan. Proses ini disebut...",
+                pilihan: [
+                    "A. Presipitasi",
+                    "B. Infiltrasi",
+                    "C. Evaporasi",
+                    "D. Kondensasi"
+                ],
+                gambar: "https://quizizz.com/_media/quizzes/cb386f7c-61c0-4462-b48d-276fc2ecf847-v2", // Tambahkan properti ini
+                kunci: "d",
+                pembahasan: "Kondensasi adalah perubahan uap air menjadi titik-titik air karena pendinginan."
+            },
+            {
+                soal: "6. Di suatu lingkungan RT, warga berkumpul untuk membicarakan rencana pembangunan taman bermain anak. Sikap yang sesuai dengan pengamalan sila keempat Pancasila adalah...",
+                pilihan: [
+                    "A. Memaksakan pendapat pribadi agar taman segera dibangun.",
+                    "B. Meninggalkan rapat karena pendapatnya tidak disetujui.",
+                    "C. Menerima hasil keputusan bersama dengan tanggung jawab.",
+                    "D. Membiarkan ketua RT mengambil keputusan sendiri."
+                ],
+                kunci: "c",
+                pembahasan: "Sila keempat menekankan musyawarah dan menghargai keputusan bersama."
+            },
+            {
+                soal: `7. Perhatikan aktivitas ekonomi berikut:<br>
+                        1) Pabrik tekstil membuat kain katun.<br>
+                        2) Kurir mengantar paket ke alamat pelanggan.<br>
+                        3) Toko kelontong menjual beras ke warga.<br>
+                        4) Pengrajin rotan membuat kursi dan meja.<br>
+                        Yang termasuk kegiatan produksi ditunjukkan oleh nomor...`,
+                pilihan: [
+                    "A. 1 dan 4",
+                    "B. 2 dan 3",
+                    "C. 1 dan 2",
+                    "D. 3 dan 4"
+                ],
+                kunci: "a",
+                pembahasan: "Produksi adalah kegiatan menghasilkan barang, seperti membuat kain dan kursi."
+            },
+            {
+                soal: "8. Manakah di bawah ini yang semuanya merupakan contoh kenampakan alam (bukan buatan)?",
+                pilihan: [
+                    "A. Sawah, Waduk, dan Hutan Lindung.",
+                    "B. Sungai, Danau, dan Bandara.",
+                    "C. Jalan Tol, Pelabuhan, dan Tanjung.",
+                    "D. Gunung, Lembah, dan Selat."
+                ],
+                kunci: "d",
+                pembahasan: "Gunung, lembah, dan selat terbentuk secara alami tanpa campur tangan manusia."
+            },
+            {
+                soal: "9. Perubahan benda yang bersifat sementara dan tidak menghasilkan zat baru disebut perubahan fisika. Contoh perubahan fisika adalah...",
+                pilihan: [
+                    "A. Susu yang basi karena didiamkan.",
+                    "B. Singkong yang difermentasi menjadi tapai.",
+                    "C. Kertas yang dibakar menjadi abu.",
+                    "D. Lilin yang meleleh saat dipanaskan."
+                ],
+                kunci: "d",
+                pembahasan: "Meleleh hanya perubahan wujud (fisika) dan tidak menghasilkan zat baru."
+            },
+            {
+                soal: "10. Pahlawan asal Maluku yang memimpin perlawanan terhadap Belanda karena monopoli perdagangan rempah-rempah adalah...",
+                pilihan: [
+                    "A. I Gusti Ngurah Rai",
+                    "B. Sisingamangaraja XII",
+                    "C. Pangeran Antasari",
+                    "D. Thomas Matulessy (Pattimura)"
+                ],
+                kunci: "d",
+                pembahasan: "Kapitan Pattimura memimpin perlawanan rakyat Maluku terhadap Belanda pada tahun 1817."
+            }
+        ];
+
+        let currentSoal = 0;
+        let jawabanSiswa = new Array(soalData.length).fill(null);
+        let nama = "";
+
+        // Fungsi untuk lanjut ke quiz
+        function lanjutKeQuiz() {
+            const inputNama = document.getElementById('namaSiswa');
+            nama = inputNama.value.trim();
+            
+            if (nama === "") {
+                inputNama.classList.add('is-invalid');
+                return;
+            }
+            
+            inputNama.classList.remove('is-invalid');
+            document.getElementById('displayNama').innerText = nama;
+            document.getElementById('hasilNama').innerText = nama;
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+            tampilkanSoal(0);
+        }
+
+        // Fungsi menampilkan soal
+        function tampilkanSoal(index) {
+            const soal = soalData[index];
+            const container = document.getElementById('soalContainer');
+            
+            let html = `
+                <div class="question-number">
+                    <i class="fas fa-question-circle me-2"></i>Latihan Soal ${index + 1}
+                </div>
+                <h5 class="mb-4">${soal.soal}</h5>
+                <div class="options">
+            `;
+            if (soal.gambar) {
+                html += `
+                    <div class="text-center mb-4">
+                        <img src="${soal.gambar}" 
+                            alt="Ilustrasi Soal ${index + 1}" 
+                            class="img-fluid rounded shadow-sm soal-gambar"
+                            style="max-width: 100%; height: auto;">
+                    </div>
+                `;
+            }
+            
+            // html += `<h5 class="mb-4">${soal.soal}</h5>
+            //         <div class="options">`;
+            
+            soal.pilihan.forEach((pil, i) => {
+                const optionLetter = String.fromCharCode(97 + i); // a, b, c, d
+                const isSelected = jawabanSiswa[index] === optionLetter;
+                html += `
+                    <div class="option-card ${isSelected ? 'selected' : ''}" onclick="pilihJawaban('${optionLetter}', ${index})">
+                        <input type="radio" name="soal${index}" value="${optionLetter}" id="opt${index}${optionLetter}" ${isSelected ? 'checked' : ''}>
+                        <label for="opt${index}${optionLetter}" class="w-100" style="cursor: pointer;">
+                            <span class="fw-bold">${pil}</span>
+                        </label>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+            
+            // Update counter
+            document.getElementById('questionCounter').innerHTML = `<i class="fas fa-list me-2"></i>Soal ${index + 1}/${soalData.length}`;
+            
+            // Update navigasi buttons
+            document.getElementById('prevBtn').disabled = index === 0;
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if (index === soalData.length - 1) {
+                nextBtn.innerHTML = 'Kirim Jawaban <i class="fas fa-check ms-2"></i>';
+                nextBtn.classList.add('btn-success-custom');
+                nextBtn.classList.remove('btn-primary-custom');
+                nextBtn.onclick = kirimJawaban;
+            } else {
+                nextBtn.innerHTML = 'Selanjutnya <i class="fas fa-arrow-right ms-2"></i>';
+                nextBtn.classList.add('btn-primary-custom');
+                nextBtn.classList.remove('btn-success-custom');
+                nextBtn.onclick = nextSoal;
+            }
+        }
+
+        // Fungsi memilih jawaban
+        function pilihJawaban(option, index) {
+            jawabanSiswa[index] = option;
+            
+            // Update tampilan
+            const optionCards = document.querySelectorAll('.option-card');
+            optionCards.forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Tambah class selected ke card yang dipilih
+            event.currentTarget.classList.add('selected');
+            
+            // Check radio button
+            document.getElementById(`opt${index}${option}`).checked = true;
+        }
+
+        // Fungsi next soal
+        function nextSoal() {
+            if (currentSoal < soalData.length - 1) {
+                currentSoal++;
+                tampilkanSoal(currentSoal);
+            }
+        }
+
+        // Fungsi prev soal
+        function prevSoal() {
+            if (currentSoal > 0) {
+                currentSoal--;
+                tampilkanSoal(currentSoal);
+            }
+        }
+
+        // Fungsi kirim jawaban
+        function kirimJawaban() {
+            // Cek apakah semua soal sudah dijawab
+            const belumDijawab = jawabanSiswa.some(j => j === null);
+            
+            if (belumDijawab) {
+                if (!confirm('Masih ada soal yang belum dijawab! Apakah Anda yakin ingin mengirim?')) {
+                    return;
+                }
+            }
+            
+            // Hitung nilai
+            let benar = 0;
+            jawabanSiswa.forEach((jawab, idx) => {
+                if (jawab === soalData[idx].kunci) {
+                    benar++;
+                }
+            });
+            
+            const nilai = Math.round((benar / soalData.length) * 100);
+            
+            // Tampilkan hasil
+            document.getElementById('scoreCircle').innerText = nilai;
+            document.getElementById('hasilNama').innerText = nama;
+            
+            // Tampilkan detail jawaban
+            let detailHtml = '<h6 class="fw-bold">Detail Jawaban:</h6><ul class="list-group">';
+            for (let i = 0; i < soalData.length; i++) {
+                const status = jawabanSiswa[i] === soalData[i].kunci ? 'benar' : 'salah';
+                const icon = status === 'benar' ? '✅' : '❌';
+                detailHtml += `<li class="list-group-item d-flex justify-content-between align-items-center">
+                    Soal ${i+1}: ${jawabanSiswa[i] ? jawabanSiswa[i].toUpperCase() : '-'} 
+                    <span class="badge bg-${status === 'benar' ? 'success' : 'danger'}">${icon} ${status}</span>
+                </li>`;
+            }
+            detailHtml += '</ul>';
+            document.getElementById('detailJawaban').innerHTML = detailHtml;
+            
+            // Feedback message
+            const feedback = document.getElementById('feedbackMessage');
+            if (nilai >= 80) {
+                feedback.className = 'alert alert-success';
+                feedback.innerHTML = '<i class="fas fa-star me-2"></i>Luar biasa! Pertahankan prestasimu!';
+            } else if (nilai >= 60) {
+                feedback.className = 'alert alert-warning';
+                feedback.innerHTML = '<i class="fas fa-smile me-2"></i>Hasil cukup baik, tingkatkan lagi belajarnya!';
+            } else {
+                feedback.className = 'alert alert-danger';
+                feedback.innerHTML = '<i class="fas fa-frown me-2"></i>Jangan menyerah, semangat belajar!';
+            }
+            
+            // Tampilkan halaman hasil
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'block';
+        }
+
+        // Fungsi reset ujian
+        function resetUjian() {
+            currentSoal = 0;
+            jawabanSiswa = new Array(soalData.length).fill(null);
+            nama = "";
+            
+            document.getElementById('page3').style.display = 'none';
+            document.getElementById('page1').style.display = 'block';
+            document.getElementById('namaSiswa').value = "";
+            document.getElementById('namaSiswa').classList.remove('is-invalid');
+        }
+
+        // Fungsi lihat pembahasan
+        function lihatPembahasan() {
+            let pembahasanHtml = '';
+            for (let i = 0; i < soalData.length; i++) {
+                const soal = soalData[i];
+                const jawabanUser = jawabanSiswa[i] ? jawabanSiswa[i].toUpperCase() : '-';
+                const status = jawabanSiswa[i] === soal.kunci ? 'bg-success' : 'bg-danger';
+                
+                pembahasanHtml += `
+                    <div class="card mb-3">
+                        <div class="card-header ${status} text-white">
+                            <strong>Soal ${i+1}</strong> - Jawaban Anda: ${jawabanUser} (Kunci: ${soal.kunci.toUpperCase()})
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">${soal.soal}</p>
+                            <p class="card-text"><strong>Pembahasan:</strong> ${soal.pembahasan}</p>
+                            <p class="card-text"><strong>Pilihan:</strong></p>
+                            <ul>
+                                ${soal.pilihan.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('pembahasanContent').innerHTML = pembahasanHtml;
+            
+            // Tampilkan modal
+            const modal = new bootstrap.Modal(document.getElementById('modalPembahasan'));
+            modal.show();
+        }
+
+        // Enter key untuk lanjut dari halaman pertama
+        document.getElementById('namaSiswa').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                lanjutKeQuiz();
+            }
+        });
+    </script>
+</body>
+</html>
